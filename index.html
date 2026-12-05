@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bid Factory — Federal Bid Responses, Drafted Before the Deadline</title>
-<meta name="description" content="Bid Factory turns a live federal solicitation and your firm's own documents into a complete, compliance-checked response pack in 48 hours. Pilot dossier $495, credited toward your full pack.">
+<title>Bid Factory — Bid Responses for the Trades, Drafted Before the Deadline</title>
+<meta name="description" content="Bid Factory turns a live bid invitation, RFP, or solicitation and your firm's own documents into a complete, compliance-checked response pack in 48 hours — built for construction, janitorial & facilities, landscaping & grounds, and trucking & logistics firms. Pilot dossier $495, credited toward your full pack.">
 <style>
   :root{
     --ink:#0d1526; --paper:#f7f5f0; --gold:#c9a227; --gold-bright:#e8c33c;
@@ -13,15 +13,18 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.55}
   .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-  header{background:var(--ink);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+  header{background:var(--ink);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
   .logo{font-size:24px;letter-spacing:2px;font-weight:bold}
   .logo span{color:var(--gold-bright)}
+  header nav{display:flex;gap:18px;flex-wrap:wrap}
+  header nav a{color:#cfd8ea;text-decoration:none;font-size:14px;font-weight:bold}
+  header nav a:hover{color:var(--gold-bright)}
   header a.cta{background:var(--accent);color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px;font-weight:bold;font-size:15px}
   .hero{background:linear-gradient(135deg,var(--ink) 0%,var(--steel) 70%);color:#fff;padding:72px 24px 64px;text-align:center}
   .hero .kicker{color:var(--gold-bright);letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-bottom:18px}
-  .hero h1{font-size:46px;line-height:1.12;max-width:820px;margin:0 auto 20px}
+  .hero h1{font-size:46px;line-height:1.12;max-width:860px;margin:0 auto 20px}
   .hero h1 em{color:var(--gold-bright);font-style:normal}
-  .hero p{font-size:19px;color:#cfd8ea;max-width:640px;margin:0 auto 32px}
+  .hero p{font-size:19px;color:#cfd8ea;max-width:680px;margin:0 auto 32px}
   .hero .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:16px 34px;border-radius:4px;font-size:18px;font-weight:bold}
   .hero .sub{margin-top:14px;font-size:14px;color:#93a3c0}
   .strip{background:var(--gold);color:var(--ink);text-align:center;padding:12px 16px;font-weight:bold;font-size:15px}
@@ -37,6 +40,27 @@
   .step .n{font-size:34px;color:var(--gold-bright);font-weight:bold}
   .step h3{margin:8px 0 6px;font-size:18px}
   .step p{color:#b9c4da;font-size:15px}
+  .vertical{background:var(--card);border:1px solid #e3ddcf;border-radius:8px;padding:32px;margin-bottom:22px;position:relative;overflow:hidden}
+  .vertical::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gold)}
+  .vertical.flagship{background:linear-gradient(135deg,var(--ink) 0%,var(--steel) 100%);color:#fff;border:none}
+  .vertical.flagship::before{background:var(--accent)}
+  .vertical .vtag{display:inline-block;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .vertical.flagship .vtag{color:var(--gold-bright)}
+  .vertical h3{font-size:24px;margin-bottom:8px}
+  .vertical .who{font-size:16px;margin-bottom:14px;color:var(--muted)}
+  .vertical.flagship .who{color:#cfd8ea}
+  .vertical .pain{font-size:15.5px;font-style:italic;border-left:3px solid var(--gold);padding:8px 14px;margin:0 0 6px;background:#fbf9f3;color:#3d465c}
+  .vertical.flagship .pain{background:rgba(255,255,255,.06);color:#e8ecf5}
+  .vertical h4{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 8px;color:var(--ink)}
+  .vertical.flagship h4{color:var(--gold-bright)}
+  .vertical ul{list-style:none;font-size:15px}
+  .vertical ul li{padding:5px 0 5px 22px;position:relative;color:#3d465c}
+  .vertical ul li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:bold}
+  .vertical.flagship ul li{color:#dbe3f2}
+  .vertical .vcta{display:inline-block;margin-top:20px;background:var(--accent);color:#fff;text-decoration:none;padding:12px 26px;border-radius:4px;font-weight:bold;font-size:15px}
+  .vertical:not(.flagship) .vcta{background:var(--ink)}
+  .vertical .vprice{margin-left:12px;font-size:14px;color:var(--muted)}
+  .vertical.flagship .vprice{color:#93a3c0}
   .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
   .price{background:var(--card);border:1px solid #e3ddcf;padding:28px;border-radius:6px;text-align:center}
   .price.hero-price{border:2px solid var(--accent);position:relative}
@@ -49,56 +73,131 @@
   .fineprint{color:var(--muted);font-size:13.5px;text-align:center;margin-top:18px}
   footer{background:var(--ink);color:#93a3c0;text-align:center;padding:34px 24px;font-size:14px}
   footer a{color:var(--gold-bright);text-decoration:none}
-  @media (max-width:640px){.hero h1{font-size:32px}.hero p{font-size:16px}}
+  @media (max-width:640px){.hero h1{font-size:32px}.hero p{font-size:16px}header nav{display:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo sans">BID<span>FACTORY</span></div>
+  <nav class="sans">
+    <a href="#construction">Construction</a>
+    <a href="#janitorial">Janitorial &amp; Facilities</a>
+    <a href="#landscaping">Landscaping</a>
+    <a href="#trucking">Trucking &amp; Logistics</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
   <a class="cta sans" href="https://buy.stripe.com/14A8wRemjdGK9uX2PPd7q1u">Start a $495 Pilot</a>
 </header>
 
 <div class="hero">
-  <div class="kicker sans">AI-Powered Federal Bid Responses</div>
+  <div class="kicker sans">One Engine · Four Trades · Every Deadline</div>
   <h1>The deadline is fixed. <em>Your response doesn't have to be a scramble.</em></h1>
-  <p>Bid Factory reads the entire solicitation and your firm's entire track record — every past proposal, capability statement, and resume — and drafts your complete response pack. Compliance matrix filled in. Gaps flagged. Nothing left to chance.</p>
+  <p>Bid Factory's AI engine reads the entire bid package — and your firm's entire track record — and drafts your complete response. Compliance matrix filled in. Eligibility verdict up front. Gaps flagged. Built for the trades that still run bids on paper and spreadsheets: construction, janitorial &amp; facilities, landscaping &amp; grounds, and trucking &amp; logistics.</p>
   <a class="cta sans" href="https://buy.stripe.com/14A8wRemjdGK9uX2PPd7q1u">Get My Pilot Dossier — $495</a>
-  <div class="sub sans">Delivered in 48 hours · Credited in full toward a full response pack</div>
+  <div class="sub sans">Delivered in 48 hours · Credited in full toward a full response pack · Same pilot, every trade</div>
 </div>
 
-<div class="strip sans">SMALL FIRMS WIN FEDERAL WORK EVERY DAY — THE ONES WHO LOSE, LOSE ON PAPERWORK</div>
+<div class="strip sans">GOOD FIRMS LOSE BIDS EVERY DAY — NOT ON THE WORK. ON THE PAPERWORK.</div>
 
 <section>
-  <h2>What lands in your inbox</h2>
-  <p class="lead">One dossier, built from the live solicitation and your own documents — not templates, not boilerplate.</p>
+  <h2>One engine, built for the trades</h2>
+  <p class="lead">Every Bid Factory dossier runs on the same core engine, powered by Qwen4 — an AI with a million-token memory that holds the whole bid package and your whole company file in mind at once. Your competitors are still assembling bids by hand the night before. This is the edge they don't have yet.</p>
   <div class="grid sans">
-    <div class="card"><h3>Compliance Matrix</h3><p>Every requirement in the solicitation, mapped line by line to the section of your response that answers it. No silent misses.</p></div>
-    <div class="card"><h3>Eligibility Verdict</h3><p>Set-asides, NAICS, size standards, certifications — a straight answer on whether you qualify before you spend a dollar bidding.</p></div>
-    <div class="card"><h3>Full Response Draft</h3><p>Your past performance, your people, your approach — written into the solicitation's exact structure and evaluation criteria.</p></div>
+    <div class="card"><h3>Compliance Matrix</h3><p>Every requirement in the bid, mapped line by line to the section of your response that answers it. No silent misses.</p></div>
+    <div class="card"><h3>Eligibility Verdict</h3><p>Licensing, bonding, insurance, certifications, set-asides — a straight answer on whether you qualify before you spend a dollar bidding.</p></div>
+    <div class="card"><h3>Full Response Draft</h3><p>Your past jobs, your crews, your equipment — written into the buyer's exact structure and scoring criteria.</p></div>
     <div class="card"><h3>Gap List With Owners</h3><p>Every requirement nobody on your team covers yet, named plainly, with time to fix it before the deadline — not after.</p></div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <h2>How it works</h2>
-  <p class="lead">Powered by Qwen4 — an AI with a million-token memory. It holds the whole solicitation and your whole corpus in mind at once, the way your best proposal manager would if she never slept.</p>
   <div class="steps sans">
-    <div class="step"><div class="n">1</div><h3>You send two things</h3><p>The solicitation (or just its number) and your firm's documents — past proposals, capability statement, resumes, past performance.</p></div>
+    <div class="step"><div class="n">1</div><h3>You send two things</h3><p>The bid invitation (or just its number) and your firm's documents — past proposals, licenses, insurance certs, job history, crew resumes. Photos of paper files work too.</p></div>
     <div class="step"><div class="n">2</div><h3>The factory runs</h3><p>Every requirement extracted, every claim in your draft tied to a document you actually have. Anything unsupported gets flagged, never invented.</p></div>
-    <div class="step"><div class="n">3</div><h3>48 hours later</h3><p>Your dossier arrives: matrix, verdict, draft, gap list. Review it, mark it up, and bid with days to spare.</p></div>
+    <div class="step"><div class="n">3</div><h3>48 hours later</h3><p>Your dossier arrives: matrix, verdict, draft, gap list. Review it, mark it up, and submit with days to spare.</p></div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <h2>Pricing</h2>
+<section style="padding-top:0" class="sans">
+  <h2 style="font-family:Georgia,'Times New Roman',serif">Built for your trade</h2>
+  <p class="lead">Four industries where bids are still won and lost at a desk covered in paper — and where one clean, complete, on-time submission stands out immediately.</p>
+
+  <div class="vertical flagship" id="construction">
+    <span class="vtag">Flagship · Construction &amp; Public Works</span>
+    <h3>Construction &amp; Public Works Trades</h3>
+    <p class="who"><strong>Who it's for:</strong> General contractors, specialty trades, and design-build firms bidding public works, institutional, and commercial construction projects.</p>
+    <p class="pain">Sound familiar? The bid set lives in a binder, the numbers live in a spreadsheet someone built years ago, and the forms get filled in by hand the night before bid day. One missed attachment and the low bid gets tossed. Bid Factory replaces the binder-and-spreadsheet scramble with a checked, complete package.</p>
+    <h4>What the dossier checks</h4>
+    <ul>
+      <li>Bid forms, bid bonds, and every required attachment — nothing that gets a low bid thrown out on a technicality</li>
+      <li>Contractor licensing, bonding capacity, insurance certificates, and EMR/safety records against the bid's thresholds</li>
+      <li>Prevailing wage and certified payroll requirements (Davis-Bacon and state equivalents) flagged before you price the job</li>
+      <li>Project experience, key personnel, and subcontractor qualifications mapped to the scoring criteria</li>
+      <li>Set-aside and DBE/MBE participation requirements verified against your firm's certifications</li>
+    </ul>
+    <a class="vcta" href="https://buy.stripe.com/14A8wRemjdGK9uX2PPd7q1u">Start the $495 Pilot</a><span class="vprice">48 hours · credited toward your full pack</span>
+  </div>
+
+  <div class="vertical" id="janitorial">
+    <span class="vtag">Vertical · Janitorial &amp; Facilities</span>
+    <h3>Janitorial &amp; Facilities Services</h3>
+    <p class="who"><strong>Who it's for:</strong> Janitorial, custodial, and facilities-services companies bidding schools, government buildings, hospitals, offices, and multi-site service contracts.</p>
+    <p class="pain">Most cleaning companies still build bids from a paper walkthrough sheet and a spreadsheet of square-foot rates — then lose contracts to a missed form or an unanswered line item. Bid Factory turns your walkthrough notes and company file into a complete, scored response.</p>
+    <h4>What the dossier checks</h4>
+    <ul>
+      <li>Scope coverage: every building, frequency, and task in the spec answered line by line — nothing silently skipped</li>
+      <li>Staffing plans, supervision ratios, and background-check/drug-screening attestations matched to the buyer's requirements</li>
+      <li>Insurance minimums, bonding, and business licenses verified against the contract's thresholds</li>
+      <li>Pricing schedules built in the buyer's exact format — per square foot, per visit, or per month, as specified</li>
+      <li>References and current contract history presented against the scoring criteria</li>
+    </ul>
+    <a class="vcta" href="https://buy.stripe.com/14A8wRemjdGK9uX2PPd7q1u">Start the $495 Pilot</a><span class="vprice">48 hours · credited toward your full pack</span>
+  </div>
+
+  <div class="vertical" id="landscaping">
+    <span class="vtag">Vertical · Landscaping &amp; Grounds</span>
+    <h3>Landscaping &amp; Grounds Maintenance</h3>
+    <p class="who"><strong>Who it's for:</strong> Landscaping, grounds maintenance, irrigation, and tree-care firms bidding municipal, HOA, school district, campus, and commercial property contracts.</p>
+    <p class="pain">Grounds contracts are still bid off paper route sheets, hand-written site notes, and a spreadsheet of per-acre prices. Seasonal deadlines hit right when crews are busiest. Bid Factory assembles the whole response from your files while you stay in the field.</p>
+    <h4>What the dossier checks</h4>
+    <ul>
+      <li>Service schedules — mowing, fertilization, irrigation checks, seasonal cleanups — matched task-by-task to the spec</li>
+      <li>Pesticide/herbicide applicator licenses, contractor licensing, and insurance verified against contract minimums</li>
+      <li>Equipment lists and crew capacity tied to the acreage and site counts in the bid</li>
+      <li>Unit pricing tables completed in the buyer's format across every site and service line</li>
+      <li>References from comparable properties formatted to the evaluation criteria</li>
+    </ul>
+    <a class="vcta" href="https://buy.stripe.com/14A8wRemjdGK9uX2PPd7q1u">Start the $495 Pilot</a><span class="vprice">48 hours · credited toward your full pack</span>
+  </div>
+
+  <div class="vertical" id="trucking">
+    <span class="vtag">Vertical · Trucking &amp; Logistics</span>
+    <h3>Trucking &amp; Logistics</h3>
+    <p class="who"><strong>Who it's for:</strong> Carriers, freight brokers, warehousing and 3PL operators, and last-mile providers bidding shipping, distribution, and supply-chain contracts.</p>
+    <p class="pain">Plenty of carriers still answer shipper RFPs from a rate spreadsheet and a folder of insurance certs — and miss deadlines while dispatch is moving freight. Bid Factory builds the response from your authority file and fleet records, so the paperwork keeps up with the trucks.</p>
+    <h4>What the dossier checks</h4>
+    <ul>
+      <li>Operating authority, DOT/MC numbers, safety ratings, and insurance filings against the bid's minimums</li>
+      <li>Equipment, fleet, and facility capacity claims tied to documentation you actually hold</li>
+      <li>Service-level commitments, lane coverage, and rate schedules structured to the buyer's pricing template</li>
+      <li>Driver qualification, drug &amp; alcohol program, and HOS compliance attestations evidenced, not just asserted</li>
+      <li>Certifications and set-aside status (including HUBZone and veteran-owned) verified for eligibility scoring</li>
+    </ul>
+    <a class="vcta" href="https://buy.stripe.com/14A8wRemjdGK9uX2PPd7q1u">Start the $495 Pilot</a><span class="vprice">48 hours · credited toward your full pack</span>
+  </div>
+</section>
+
+<section style="padding-top:0" id="pricing">
+  <h2>Pricing — same in every trade</h2>
   <p class="lead">One won contract pays for a decade of Bid Factory. Start with the pilot — it comes off the price of your full pack.</p>
   <div class="price-grid sans">
     <div class="price hero-price">
       <div class="tag">START HERE</div>
       <h3>Pilot Dossier</h3>
       <div class="amount">$495</div>
-      <div class="per">one solicitation · 48 hours</div>
-      <p>Compliance matrix, eligibility verdict, and a response draft for one live opportunity. Credited in full toward a full pack.</p>
+      <div class="per">one opportunity · 48 hours</div>
+      <p>Compliance matrix, eligibility verdict, and a response draft for one live opportunity in any vertical. Credited in full toward a full pack.</p>
       <a href="https://buy.stripe.com/14A8wRemjdGK9uX2PPd7q1u">Start the Pilot</a>
     </div>
     <div class="price">
@@ -119,7 +218,7 @@
       <h3>Deadline Briefing</h3>
       <div class="amount">$299<span style="font-size:18px">–$799</span></div>
       <div class="per">per month</div>
-      <p>Live opportunities matched to your NAICS and set-asides, delivered while there's still time to bid them well.</p>
+      <p>Live opportunities matched to your trade, certifications, and service area, delivered while there's still time to bid them well.</p>
       <a href="mailto:gary@terrafinai.com?subject=Bid%20Factory%20—%20Deadline%20Briefing">Talk to Us</a>
     </div>
   </div>
